@@ -1,0 +1,53 @@
+{"id": 1, "type": "clear", "q": "How many customers do we have?", "gold": "SELECT COUNT(*) FROM customers"}
+{"id": 2, "type": "clear", "q": "how many active employees are there", "gold": "SELECT COUNT(*) FROM employees WHERE status = 'active'"}
+{"id": 3, "type": "clear", "q": "list all suppliers", "gold": "SELECT name FROM suppliers"}
+{"id": 4, "type": "clear", "q": "show overdue invoices", "gold": "SELECT invoice_number FROM invoices_with_status WHERE aging_bucket = 'overdue'"}
+{"id": 5, "type": "clear", "q": "total payment amount this month", "gold": "SELECT SUM(amount) FROM payments WHERE paid_on >= '2026-12-01' AND paid_on < '2027-01-01'"}
+{"id": 6, "type": "clear", "q": "average salary by department", "gold": "SELECT department, AVG(salary) FROM employees GROUP BY department"}
+{"id": 7, "type": "clear", "q": "headcount by department", "gold": "SELECT department, COUNT(*) FROM employees WHERE status = 'active' GROUP BY department"}
+{"id": 8, "type": "clear", "q": "Which customer owes us the most?", "gold": "SELECT c.name, SUM(i.outstanding) FROM invoices_with_status i JOIN customers c ON c.id = i.customer_id GROUP BY c.id ORDER BY 2 DESC LIMIT 1"}
+{"id": 9, "type": "clear", "q": "top 5 products by stock", "gold": "SELECT name, stock FROM products ORDER BY stock DESC LIMIT 5"}
+{"id": 10, "type": "clear", "q": "how many invoices per customer", "gold": "SELECT c.name, COUNT(*) FROM invoices i JOIN customers c ON c.id = i.customer_id GROUP BY c.id"}
+{"id": 11, "type": "clear", "q": "units sold of office chair this month", "gold": "SELECT SUM(ii.quantity) FROM invoice_items ii JOIN invoices i ON i.id = ii.invoice_id JOIN products p ON p.id = ii.product_id WHERE p.name = 'Office Chair' AND i.invoice_date >= '2026-12-01' AND i.invoice_date < '2027-01-01'"}
+{"id": 12, "type": "clear", "q": "invoices over 5 lakh", "gold": "SELECT invoice_number FROM invoices WHERE grand_total > 500000"}
+{"id": 13, "type": "clear", "q": "how many employees were absent yesterday", "gold": "SELECT COUNT(DISTINCT employee_id) FROM attendance WHERE status = 'absent' AND date = '2026-12-21'"}
+{"id": 14, "type": "clear", "q": "pending purchase orders", "gold": "SELECT po_number FROM purchase_orders WHERE status = 'pending'"}
+{"id": 15, "type": "clear", "q": "machines under maintenance", "gold": "SELECT name FROM machines WHERE status = 'under-maintenance'"}
+{"id": 16, "type": "clear", "q": "wastage loss by stage last month", "gold": "SELECT stage, SUM(estimated_loss) FROM wastage_log WHERE date >= '2026-11-01' AND date < '2026-12-01' GROUP BY stage"}
+{"id": 17, "type": "clear", "q": "employees who joined this year", "gold": "SELECT name FROM employees WHERE join_date >= '2026-01-01' AND join_date < '2027-01-01'"}
+{"id": 18, "type": "clear", "q": "invoice value by month", "gold": "SELECT strftime('%Y-%m', invoice_date), SUM(grand_total) FROM invoices GROUP BY 1"}
+{"id": 19, "type": "clear", "q": "customer-wise outstanding", "gold": "SELECT c.name, SUM(i.outstanding) FROM invoices_with_status i JOIN customers c ON c.id = i.customer_id GROUP BY c.id"}
+{"id": 20, "type": "clear", "q": "products in the hardware category", "gold": "SELECT p.name FROM products p JOIN categories c ON c.id = p.category_id WHERE c.name = 'Hardware'"}
+{"id": 21, "type": "clear", "q": "salary of Rohit Sharma", "gold": "SELECT salary FROM employees WHERE name = 'Rohit Sharma'"}
+{"id": 22, "type": "clear", "q": "low stock products", "gold": "SELECT name FROM products_with_status WHERE stock_status = 'low'"}
+{"id": 23, "type": "clear", "q": "payments from Gupta & Sons", "gold": "SELECT p.amount, p.paid_on FROM payments p JOIN customers c ON c.id = p.customer_id WHERE c.name = 'Gupta & Sons'"}
+{"id": 24, "type": "clear", "q": "last 5 payments", "gold": "SELECT amount, paid_on FROM payments ORDER BY paid_on DESC LIMIT 5"}
+{"id": 25, "type": "clear", "q": "how many work orders are completed", "gold": "SELECT COUNT(*) FROM work_orders WHERE status = 'completed'"}
+{"id": 26, "type": "clear", "q": "average invoice value", "gold": "SELECT AVG(grand_total) FROM invoices"}
+{"id": 27, "type": "clear", "q": "number of leads by source", "gold": "SELECT source, COUNT(*) FROM leads GROUP BY source"}
+{"id": 28, "type": "clear", "q": "units sold by product last quarter", "gold": "SELECT p.name, SUM(ii.quantity) FROM invoice_items ii JOIN invoices i ON i.id = ii.invoice_id JOIN products p ON p.id = ii.product_id WHERE i.invoice_date >= '2026-07-01' AND i.invoice_date < '2026-10-01' GROUP BY p.id"}
+{"id": 29, "type": "clear", "q": "invoices of gupta", "gold": "SELECT i.invoice_number FROM invoices i JOIN customers c ON c.id = i.customer_id WHERE c.name = 'Gupta & Sons'"}
+{"id": 30, "type": "clear", "q": "wastage yesterday", "gold": "SELECT SUM(estimated_loss) FROM wastage_log WHERE date = '2026-12-21'"}
+{"id": 31, "type": "clear", "q": "custmer count", "gold": "SELECT COUNT(*) FROM customers"}
+{"id": 32, "type": "clear", "q": "unpaid invoices of bose cafe", "gold": "SELECT i.invoice_number FROM invoices_with_status i JOIN customers c ON c.id = i.customer_id WHERE c.name = 'Bose Cafe' AND i.status = 'unpaid'"}
+{"id": 33, "type": "ambiguous", "q": "sales last month", "gold": "SELECT SUM(amount) FROM payments WHERE paid_on >= '2026-11-01' AND paid_on < '2026-12-01'", "reply": ["collected"]}
+{"id": 34, "type": "ambiguous", "q": "show invoices of sharma", "gold": "SELECT i.invoice_number FROM invoices i JOIN customers c ON c.id = i.customer_id WHERE c.name = 'Sharma Traders'", "reply": ["Traders"]}
+{"id": 35, "type": "ambiguous", "q": "monthly revenue", "gold": "SELECT strftime('%Y-%m', invoice_date), SUM(grand_total) FROM invoices GROUP BY 1", "reply": ["invoiced"]}
+{"id": 36, "type": "ambiguous", "q": "big invoices this month", "gold": "SELECT invoice_number FROM invoices WHERE invoice_date >= '2026-12-01' AND invoice_date < '2027-01-01' AND grand_total > (SELECT grand_total FROM invoices ORDER BY grand_total LIMIT 1 OFFSET (SELECT CAST(COUNT(*) * 0.9 AS INTEGER) FROM invoices))", "reply": ["top 10%"]}
+{"id": 37, "type": "ambiguous", "q": "recent payments", "gold": "SELECT amount, paid_on FROM payments WHERE paid_on >= '2026-12-16' AND paid_on < '2026-12-23'", "reply": ["7 days"]}
+{"id": 38, "type": "ambiguous", "q": "wastage in cutting last month", "gold": "SELECT SUM(estimated_loss) FROM wastage_log WHERE stage = 'cutting' AND date >= '2026-11-01' AND date < '2026-12-01'", "reply": ["stage", "loss"]}
+{"id": 39, "type": "ambiguous", "q": "total invoices this month", "gold": "SELECT COUNT(*) FROM invoices WHERE invoice_date >= '2026-12-01' AND invoice_date < '2027-01-01'", "reply": ["number"]}
+{"id": 40, "type": "ambiguous", "q": "salary of sharma", "gold": "SELECT salary FROM employees WHERE name = 'Rohit Sharma'", "reply": ["Rohit"]}
+{"id": 41, "type": "ambiguous", "q": "production last month", "gold": "SELECT SUM(quantity) FROM work_orders WHERE status = 'completed' AND start_date >= '2026-11-01' AND start_date < '2026-12-01'", "reply": ["completed"]}
+{"id": 42, "type": "ambiguous", "q": "top customers by sales", "gold": "SELECT c.name, SUM(ii.quantity) FROM invoice_items ii JOIN invoices i ON i.id = ii.invoice_id JOIN customers c ON c.id = i.customer_id GROUP BY c.id ORDER BY 2 DESC LIMIT 10", "reply": ["units"]}
+{"id": 43, "type": "ambiguous", "q": "wastage last month", "gold": "SELECT SUM(quantity) FROM wastage_log WHERE date >= '2026-11-01' AND date < '2026-12-01'", "reply": ["quantity"]}
+{"id": 44, "type": "hard", "q": "products below reorder level", "gold": "SELECT name FROM products WHERE stock < reorder_level"}
+{"id": 45, "type": "hard", "q": "customers with no invoices in the last 30 days", "gold": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM invoices i WHERE i.customer_id = c.id AND i.invoice_date >= '2026-11-23')"}
+{"id": 46, "type": "hard", "q": "compare invoice value this month vs last month", "gold": "SELECT SUM(CASE WHEN invoice_date >= '2026-12-01' THEN grand_total END), SUM(CASE WHEN invoice_date >= '2026-11-01' AND invoice_date < '2026-12-01' THEN grand_total END) FROM invoices"}
+{"id": 47, "type": "hard", "q": "what percentage of invoices are fully paid", "gold": "SELECT ROUND(100.0 * SUM(status = 'paid') / COUNT(*), 1) FROM invoices_with_status"}
+{"id": 48, "type": "hard", "q": "employees with no attendance this month", "gold": "SELECT name FROM employees e WHERE NOT EXISTS (SELECT 1 FROM attendance a WHERE a.employee_id = e.id AND a.date >= '2026-12-01' AND a.date < '2027-01-01')"}
+{"id": 49, "type": "hard", "q": "employees with more than 2 absences this month", "gold": "SELECT e.name, COUNT(*) FROM attendance a JOIN employees e ON e.id = a.employee_id WHERE a.status = 'absent' AND a.date >= '2026-12-01' GROUP BY e.id HAVING COUNT(*) > 2"}
+{"id": 50, "type": "hard", "q": "which products have never been sold", "gold": "SELECT name FROM products p WHERE NOT EXISTS (SELECT 1 FROM invoice_items ii WHERE ii.product_id = p.id)"}
+{"id": 51, "type": "hard", "q": "customers who have used more than half their credit limit", "gold": "SELECT name FROM customers_with_balance WHERE udhaar_balance > 0.5 * credit_limit"}
+{"id": 52, "type": "hard", "q": "share of each payment mode in total collections", "gold": "SELECT payment_mode, ROUND(100.0 * SUM(amount) / (SELECT SUM(amount) FROM payments), 1) FROM payments GROUP BY payment_mode"}
+{"id": 53, "type": "hard", "q": "average quantity per work order by status", "gold": "SELECT status, AVG(quantity) FROM work_orders GROUP BY status"}

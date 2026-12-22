@@ -1,0 +1,462 @@
+{
+ "summary": {
+  "acc_clear": [
+   12,
+   16
+  ],
+  "acc_ambiguous": [
+   2,
+   2
+  ],
+  "acc_hard": [
+   1,
+   2
+  ],
+  "acc_all": [
+   15,
+   20
+  ],
+  "clarify_recall": [
+   2,
+   2
+  ],
+  "clarify_precision": [
+   2,
+   4
+  ],
+  "over_asked": [
+   "payments made by cheque",
+   "work orders due this month"
+  ],
+  "fast_share": [
+   14,
+   20
+  ],
+  "fast_ms": {
+   "n": 13,
+   "p50": 3.94,
+   "p95": 10.0,
+   "max": 17.04
+  },
+  "model_ms": {
+   "n": 5,
+   "p50": 8512.18,
+   "p95": 15660.01,
+   "max": 15660.01
+  },
+  "model_prompt_tokens": {
+   "median": 508,
+   "max": 741
+  },
+  "load_ms": 25.24,
+  "load_peak_mb": 2.56,
+  "peak_mb": 2.62,
+  "maxrss_mb": 38.1,
+  "files_kib": {
+   "erp.sqlite": 3872.0,
+   "catalog.pkl": 129.2,
+   "index.pkl": 114.6
+  }
+ },
+ "results": [
+  {
+   "id": 101,
+   "type": "clear",
+   "q": "count of suppliers",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 17.04,
+   "sql": "SELECT COUNT(*) AS \"count\"\nFROM suppliers",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 102,
+   "type": "clear",
+   "q": "what is the total salary of employees in the cutting department",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 7.28,
+   "sql": "SELECT SUM(employees.salary) AS \"sum_salary\"\nFROM employees\nWHERE employees.department = 'Cutting'",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 103,
+   "type": "clear",
+   "q": "list invoices from last week",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 3.94,
+   "sql": "SELECT invoices.invoice_number AS \"invoice_number\", customers.name AS \"customer\", invoices.invoice_date AS \"invoice_date\", invoices.grand_total AS \"grand_total\"\nFROM invoices\nLEFT JOIN customers ON customers.id = invoices.customer_id\nWHERE invoices.invoice_date >= '2026-12-14' AND invoices.invoice_date < '2026-12-21'\nORDER BY invoices.invoice_date DESC\nLIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [
+    "last week: 2026-12-14 to 2026-12-20 on invoices.invoice_date"
+   ],
+   "model": {}
+  },
+  {
+   "id": 104,
+   "type": "clear",
+   "q": "how many quotations were rejected",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 3.46,
+   "sql": "SELECT COUNT(*) AS \"count\"\nFROM quotations\nWHERE quotations.status = 'rejected'",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 105,
+   "type": "clear",
+   "q": "average overtime hours by employee in november",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 5.73,
+   "sql": "SELECT employees.name AS \"employee\", AVG(attendance.ot_hours) AS \"avg_ot_hours\"\nFROM attendance\nJOIN employees ON attendance.employee_id = employees.id\nWHERE attendance.date >= '2026-11-01' AND attendance.date < '2026-12-01'\nGROUP BY employees.name, employees.id\nORDER BY \"avg_ot_hours\" DESC\nLIMIT 100",
+   "error": "",
+   "note": "",
+   "notes": [
+    "November 2026: 2026-11-01 to 2026-11-30 on attendance.date"
+   ],
+   "model": {}
+  },
+  {
+   "id": 106,
+   "type": "clear",
+   "q": "which department has the most employees",
+   "ok": false,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 4.25,
+   "sql": "SELECT employees.name AS \"employee\", employees.department AS \"department\", employees.salary AS \"salary\", employees.shift AS \"shift\", employees.status AS \"status\"\nFROM employees\nORDER BY employees.salary DESC\nLIMIT 10",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 107,
+   "type": "clear",
+   "q": "total gst collected this year",
+   "ok": true,
+   "kind": "answer",
+   "path": "model",
+   "asked": [],
+   "engine_ms": 14460.66,
+   "sql": "SELECT SUM(invoices.gst_amount) FROM invoices WHERE invoice_date >= '2026-01-01' AND invoice_date < '2027-01-01'",
+   "error": "",
+   "note": "",
+   "notes": [
+    "\"collected\" read as payment records (spelling)",
+    "this year: 2026-01-01 to 2026-12-31 on invoices.invoice_date",
+    "written by gemma3:4b because: joining payments would count invoices rows more than once"
+   ],
+   "model": {
+    "model_prompt_tokens": 587,
+    "model_output_tokens": 47,
+    "model_prompt_s": 8.93858,
+    "model_gen_s": 3.118089,
+    "model_load_s": 2.104734997
+   }
+  },
+  {
+   "id": 108,
+   "type": "ambiguous",
+   "q": "revenue from sharma this month",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [
+    {
+     "ask": "By \"sharma\", which do you mean?",
+     "options": [
+      "the employee \"Rohit Sharma\" / \"Bharat Sharma\" / \"Deepak Sharma\"",
+      "the customer \"Sharma Traders\" / \"Sharma Furnishings\"",
+      "the lead \"Ajay Sharma\"",
+      "lead company \"Sharma Interiors\""
+     ]
+    },
+    {
+     "ask": "By \"revenue\", which do you mean?",
+     "options": [
+      "invoiced value (invoice totals incl. GST)",
+      "money collected (payments received)",
+      "units sold (quantity on invoices)"
+     ]
+    }
+   ],
+   "engine_ms": 10.0,
+   "sql": "SELECT ROUND(SUM(invoices.grand_total), 2) AS \"invoiced\"\nFROM invoices\nJOIN customers ON invoices.customer_id = customers.id\nWHERE customers.name IN ('Sharma Traders', 'Sharma Furnishings')\n  AND invoices.invoice_date >= '2026-12-01' AND invoices.invoice_date < '2027-01-01'",
+   "error": "",
+   "note": "",
+   "notes": [
+    "\"sharma\" → the customer \"Sharma Traders\" / \"Sharma Furnishings\"",
+    "\"revenue\" → invoiced value (invoice totals incl. GST)",
+    "this month: 2026-12-01 to 2026-12-31 on invoices.invoice_date"
+   ],
+   "model": {}
+  },
+  {
+   "id": 109,
+   "type": "clear",
+   "q": "stock of velvet fabric",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 2.43,
+   "sql": "SELECT products.name AS \"product\", products.stock AS \"stock\", products.price AS \"price\"\nFROM products\nWHERE products.name = 'Velvet Fabric'\nORDER BY products.created_at DESC\nLIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 110,
+   "type": "clear",
+   "q": "top 3 suppliers by number of purchase orders",
+   "ok": false,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 2.86,
+   "sql": "SELECT purchase_orders.po_number AS \"po_number\", COUNT(DISTINCT suppliers.id) AS \"count\"\nFROM suppliers\nJOIN purchase_orders ON purchase_orders.supplier_id = suppliers.id\nGROUP BY purchase_orders.po_number, purchase_orders.id\nORDER BY \"count\" DESC\nLIMIT 3",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 111,
+   "type": "clear",
+   "q": "invoices due this week",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 2.22,
+   "sql": "SELECT invoices.invoice_number AS \"invoice_number\", invoices.due_date AS \"due_date\", customers.name AS \"customer\", invoices.invoice_date AS \"invoice_date\", invoices.grand_total AS \"grand_total\"\nFROM invoices\nLEFT JOIN customers ON customers.id = invoices.customer_id\nWHERE invoices.due_date >= '2026-12-21' AND invoices.due_date < '2026-12-28'\nORDER BY invoices.invoice_date DESC\nLIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [
+    "this week: 2026-12-21 to 2026-12-27 on invoices.due_date"
+   ],
+   "model": {}
+  },
+  {
+   "id": 112,
+   "type": "clear",
+   "q": "payments made by cheque",
+   "ok": false,
+   "kind": "clarify",
+   "path": "model",
+   "asked": [
+    {
+     "ask": "By \"made\", which do you mean?",
+     "options": [
+      "units on completed work orders",
+      "units on all work orders, any stage"
+     ]
+    }
+   ],
+   "engine_ms": 2.23,
+   "sql": "",
+   "error": "",
+   "note": "asked but no scripted reply",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 113,
+   "type": "hard",
+   "q": "customers who bought office chairs but have not paid anything",
+   "ok": false,
+   "kind": "answer",
+   "path": "model",
+   "asked": [],
+   "engine_ms": 15660.01,
+   "sql": "SELECT DISTINCT c.name FROM customers c JOIN invoices_with_status i ON c.id = i.customer_id JOIN invoice_items ii ON i.id = ii.invoice_id JOIN products p ON ii.product_id = p.id WHERE p.name = 'Office Chair' AND i.status <> 'paid' AND i.paid_amount = 0 LIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [
+    "written by gemma3:4b because: unknown words: bought, but"
+   ],
+   "model": {
+    "model_prompt_tokens": 741,
+    "model_output_tokens": 84,
+    "model_prompt_s": 10.043536,
+    "model_gen_s": 5.582633,
+    "model_load_s": 0.000922174
+   }
+  },
+  {
+   "id": 114,
+   "type": "clear",
+   "q": "how many leads did we win",
+   "ok": true,
+   "kind": "answer",
+   "path": "model",
+   "asked": [],
+   "engine_ms": 6720.86,
+   "sql": "SELECT COUNT(l.id) FROM leads l WHERE l.stage = 'won'",
+   "error": "",
+   "note": "",
+   "notes": [
+    "written by gemma3:4b because: unknown words: win"
+   ],
+   "model": {
+    "model_prompt_tokens": 441,
+    "model_output_tokens": 19,
+    "model_prompt_s": 5.550189,
+    "model_gen_s": 1.138984,
+    "model_load_s": 0.00098872
+   }
+  },
+  {
+   "id": 115,
+   "type": "ambiguous",
+   "q": "big payments last month",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [
+    {
+     "ask": "What counts as \"big\"?",
+     "options": [
+      "amount above ₹224,436 (top 25%)",
+      "amount above ₹402,666 (top 10%)"
+     ]
+    }
+   ],
+   "engine_ms": 7.96,
+   "sql": "SELECT invoices.invoice_number AS \"invoice\", customers.name AS \"customer\", payments.paid_on AS \"paid_on\", payments.amount AS \"amount\"\nFROM payments\nLEFT JOIN invoices ON invoices.id = payments.invoice_id\nLEFT JOIN customers ON customers.id = payments.customer_id\nWHERE payments.paid_on >= '2026-11-01' AND payments.paid_on < '2026-12-01'\n  AND payments.amount > 224436\nORDER BY payments.paid_on DESC\nLIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [
+    "last month: 2026-11-01 to 2026-11-30 on payments.paid_on",
+    "\"big\" = payments.amount > 224,436"
+   ],
+   "model": {}
+  },
+  {
+   "id": 116,
+   "type": "clear",
+   "q": "machines in the cutting department",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 2.86,
+   "sql": "SELECT machines.name AS \"machine\", machines.department AS \"department\", machines.criticality AS \"criticality\", machines.status AS \"status\"\nFROM machines\nWHERE machines.department = 'Cutting'\nORDER BY machines.created_at DESC\nLIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 117,
+   "type": "clear",
+   "q": "employees on night shift",
+   "ok": true,
+   "kind": "answer",
+   "path": "fast",
+   "asked": [],
+   "engine_ms": 2.34,
+   "sql": "SELECT employees.name AS \"employee\", employees.shift AS \"shift\", employees.salary AS \"salary\", employees.status AS \"status\"\nFROM employees\nWHERE employees.shift = 'night'\nORDER BY employees.created_at DESC\nLIMIT 50",
+   "error": "",
+   "note": "",
+   "notes": [],
+   "model": {}
+  },
+  {
+   "id": 118,
+   "type": "clear",
+   "q": "work orders due this month",
+   "ok": false,
+   "kind": "clarify",
+   "path": "fast",
+   "asked": [
+    {
+     "ask": "By \"due\", which do you mean?",
+     "options": [
+      "invoice due date",
+      "the measure \"outstanding\""
+     ]
+    }
+   ],
+   "engine_ms": 5.94,
+   "sql": "",
+   "error": "",
+   "note": "asked but no scripted reply",
+   "notes": [
+    "this month: 2026-12-01 to 2026-12-31 on invoices.due_date"
+   ],
+   "model": {}
+  },
+  {
+   "id": 119,
+   "type": "hard",
+   "q": "which month had the highest invoice value",
+   "ok": true,
+   "kind": "answer",
+   "path": "model",
+   "asked": [],
+   "engine_ms": 8256.06,
+   "sql": "SELECT strftime('%Y-%m', invoice_date) AS month, SUM(grand_total) AS total_value FROM invoices GROUP BY 1 ORDER BY total_value DESC LIMIT 1",
+   "error": "",
+   "note": "",
+   "notes": [
+    "written by gemma3:4b because: unknown words: month"
+   ],
+   "model": {
+    "model_prompt_tokens": 453,
+    "model_output_tokens": 41,
+    "model_prompt_s": 5.706585,
+    "model_gen_s": 2.516678,
+    "model_load_s": 0.001046418
+   }
+  },
+  {
+   "id": 120,
+   "type": "clear",
+   "q": "advances given to employees",
+   "ok": true,
+   "kind": "answer",
+   "path": "model",
+   "asked": [],
+   "engine_ms": 8512.18,
+   "sql": "SELECT e.name, a.amount, a.given_on FROM employees e JOIN advances a ON e.id = a.employee_id",
+   "error": "",
+   "note": "",
+   "notes": [
+    "written by gemma3:4b because: unknown words: given"
+   ],
+   "model": {
+    "model_prompt_tokens": 508,
+    "model_output_tokens": 31,
+    "model_prompt_s": 6.559314,
+    "model_gen_s": 1.927354,
+    "model_load_s": 0.001073419
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "about": "Whole schema in the prompt (46 tables, ~3,250 tokens), no linker facts, no examples; gemma3:4b on CPU. First call is cold; later calls reuse Ollama's prompt cache for the identical schema prefix.",
+ "results": [
+  {
+   "q": "How many customers do we have?",
+   "type": "clear",
+   "ok": true,
+   "wall_s": 56.3,
+   "prompt_tokens": 3254,
+   "sql": "SELECT\n  COUNT(id)\nFROM customers\nLIMIT 50"
+  },
+  {
+   "q": "how many active employees are there",
+   "type": "clear",
+   "ok": true,
+   "wall_s": 2.5,
+   "prompt_tokens": 3253,
+   "sql": "SELECT\n  COUNT(id)\nFROM employees\nWHERE\n  status = 'active'"
+  },
+  {
+   "q": "products below reorder level",
+   "type": "hard",
+   "ok": false,
+   "wall_s": 5.9,
+   "prompt_tokens": 3252,
+   "sql": "SELECT\n  id,\n  tenant_id,\n  sku,\n  name,\n  category_id,\n  unit,\n  stock,\n  reorder_level,\n  price\nFROM products\nWHERE\n  reorder_level < stock\nLIMIT 50"
+  },
+  {
+   "q": "customers with no invoices in the last 30 days",
+   "type": "hard",
+   "ok": false,
+   "wall_s": 8.9,
+   "prompt_tokens": 3258,
+   "sql": "SELECT c.id, c.name, c.phone, c.email, c.address FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.invoice_date < '2026-12-22' AND i.invoice_date >= date('2026-12-22', '-30 days') GROUP BY c.id HAVING COUNT(*) = 0 LIMIT 50"
+  }
+ ]
+}
